@@ -15,7 +15,7 @@ It uses the built-in `BOOT` button and onboard LED of a standard ESP32—no sold
 
 * Any standard **ESP32 development board**
 * Arduino IDE (with ESP32 board support installed)
-* The **[ESP32-BLE-Keyboard](https://github.com)** library
+* The **[ESP32-BLE-Keyboard](https://github.com/T-vK/ESP32-BLE-Keyboard/releases)** library
 
 ## How to Use
 
