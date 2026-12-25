@@ -43,6 +43,7 @@ It uses the built-in `BOOT` button and onboard LED of a standard ESP32—no sold
 | **Off** | Connected & Unmuted |
 | **Solid On** | Connected & Fullmuted |
 
+  
 > *WORK SMARTER NOT HARDER*
 >
 > — Allan H. Mogensen
