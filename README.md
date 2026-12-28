@@ -48,7 +48,7 @@ It uses the built-in `BOOT` button and onboard LED of a standard ESP32—no sold
 
 ## Troubleshooting
 ![Vesktop error](Pictures/vesktop.png)
-If your Vesktop says something similar, do this:  
+If your Vesktop/Discord says something similar, do this:  
 1. Go to your OS settings and make a new Keyboard shortcut called **ESP32-Mute** with the keybining `Ctrl` + `Alt` + `M`
 2. Let this shortcut run the Command `vesktop --run-shortcut toggleDeafen`. Now it should work. 
   
