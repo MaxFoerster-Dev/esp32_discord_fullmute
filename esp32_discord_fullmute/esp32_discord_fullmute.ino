@@ -1,19 +1,19 @@
 #include <BleKeyboard.h>
 
-// Bluetooth-Name, Hersteller und Akkustand
+// Bluetooth name, manufacturer, and battery level
 BleKeyboard bleKeyboard("ESP32_MuteKey", "Espressif", 100);
 
-const int bootButton = 0; // BOOT-Knopf (GPIO 0)
-const int ledPin = 2;     // Eingebaute LED (GPIO 2)
+const int bootButton = 0; // BOOT button (GPIO 0)
+const int ledPin = 2;     // Built-in LED (GPIO 2)
 
-// Variablen für sauberes Entprellen ohne blockierendes delay()
+// Variables for clean debouncing without blocking delay()
 bool isMuted = false;
 int buttonState = HIGH;
 int lastButtonState = HIGH;
 unsigned long lastDebounceTime = 0;
-const unsigned long debounceDelay = 40; // 40 ms Entprellzeit
+const unsigned long debounceDelay = 40; // 40 ms debounce time
 
-// Timer für Verbindungs-Blinken der LED
+// Timer for LED connection blinking
 unsigned long previousBlinkMillis = 0;
 bool blinkState = false;
 
@@ -26,9 +26,9 @@ void setup() {
 }
 
 void loop() {
-  // 1. Verbindungsstatus prüfen
+  // 1. Check connection status
   if (!bleKeyboard.isConnected()) {
-    // Langsames Blinken (alle 800 ms), solange Bluetooth nicht verbunden ist
+    // Slow blinking (every 800 ms) while Bluetooth is not connected
     unsigned long currentMillis = millis();
     if (currentMillis - previousBlinkMillis >= 800) {
       previousBlinkMillis = currentMillis;
@@ -36,18 +36,18 @@ void loop() {
       digitalWrite(ledPin, blinkState ? HIGH : LOW);
     }
     
-    // Mute-Status zurücksetzen, falls Verbindung getrennt wurde
+    // Reset mute status if connection was lost
     isMuted = false;
     delay(10);
     return;
   }
 
-  // Wenn frisch verbunden und nicht gemutet, LED sicher ausschalten
+  // Safely turn off LED when newly connected and not muted
   if (!isMuted && digitalRead(ledPin) == HIGH) {
     digitalWrite(ledPin, LOW);
   }
 
-  // 2. Knopf-Status mit Zeitstempel-Entprellung auslesen
+  // 2. Read button status with timestamp debouncing
   int reading = digitalRead(bootButton);
 
   if (reading != lastButtonState) {
@@ -58,21 +58,21 @@ void loop() {
     if (reading != buttonState) {
       buttonState = reading;
 
-      // Nur auslösen, wenn der Knopf gedrückt wurde (HIGH -> LOW)
+      // Trigger only when the button is pressed (HIGH -> LOW)
       if (buttonState == LOW) {
         isMuted = !isMuted;
         digitalWrite(ledPin, isMuted ? HIGH : LOW);
 
-        // Tastenkombination Strg + Alt + M senden
+        // Send Ctrl + Alt + M keyboard shortcut
         bleKeyboard.press(KEY_LEFT_CTRL);
         bleKeyboard.press(KEY_LEFT_ALT);
         bleKeyboard.press('m');
-        delay(60); // Genug Zeit für GNOME/Wayland zum Erkennen
+        delay(60); // Enough time for GNOME/Wayland to register
         bleKeyboard.releaseAll();
       }
     }
   }
 
   lastButtonState = reading;
-  delay(5); // Entlastet die CPU und hält den Bluetooth-Stack stabil
+  delay(5); // Relieves CPU and keeps the Bluetooth stack stable
 }
