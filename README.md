@@ -1,5 +1,8 @@
 # ESP32 Discord Fullmute
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-darkblue.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## The Idea
 A simple, zero-extra-hardware Bluetooth mute button for Discord using an ESP32. I created this project because I didn't want to tab out of games or switch to the Discord app just to manually mute and deafen myself.
 
 It uses the built-in `BOOT` button and onboard LED of a standard ESP32—no soldering, breadboard, or external switches required.
